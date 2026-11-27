@@ -28,7 +28,7 @@ def main():
         for p in (ROOT/'reference_results').iterdir():shutil.copy2(p,run/'results'/p.name)
     baseline=[{'path':'results/'+p.name,'sha256':digest(p)} for p in sorted((run/'results').iterdir())]
     (run/'evidence/step02_before/results_manifest.json').write_text(json.dumps(baseline),encoding='utf-8')
-    for name in ['audit_results.py','audit_rate_bounds.py','check_integral_limits.py','make_template_tables.py','make_readability_figures.py','make_profile.py']:execute(name)
+    for name in ['audit_results.py','audit_rate_bounds.py','check_integral_limits.py','make_template_tables.py','make_readability_figures.py','make_profile.py','make_solution_comparisons.py']:execute(name)
     checks=[]
     def check(name,ok):
         checks.append({'name':name,'passed':bool(ok)})
@@ -56,7 +56,7 @@ def main():
         for case,column in [('sine',2),('power',4)]:
             a=next(r for r in one if r['case']==case and r['n']=='64');b=next(r for r in one if r['case']==case and r['n']=='128')
             check('summary_'+case+'_'+key,abs(math.log2(float(a[key])/float(b[key]))-float(cells[column]))<=5.1e-6)
-    check('outputs_present',all((run/'figures'/f'{n}.{ext}').is_file() for n in ['one_convergence','two_convergence','power_profile'] for ext in ['png','pdf']) and len(list((run/'tables').glob('*.tex')))==8)
+    check('outputs_present',all((run/'figures'/f'{n}.{ext}').is_file() for n in ['one_convergence','two_convergence','power_profile','interval_solutions','square_solutions'] for ext in ['png','pdf']) and len(list((run/'tables').glob('*.tex')))==9)
     check('results_unchanged_by_audits',all(digest(run/r['path'])==r['sha256'] for r in baseline))
     check('release_reference_unchanged',all(digest(ROOT/r['path'])==r['sha256'] for r in expected))
     validation=json.loads((run/'results/validation.json').read_text())

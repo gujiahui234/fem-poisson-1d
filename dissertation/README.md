@@ -31,7 +31,7 @@ python3.12 -m venv .venv
 .venv/bin/python dissertation/reproduce.py --recompute
 ```
 
-The default command audits the included saved results and rebuilds eight table fragments and three figures. It does **not** solve the FEM systems. `--recompute` assembles and solves all systems, then runs the same audits and compares with the saved reference. Both modes end with `REPRODUCTION PASSED`. Each creates a new directory in `dissertation/runs/`; `--output NEW_DIRECTORY` selects another new directory and refuses an existing one.
+The default command audits the included saved results and rebuilds nine table fragments and five figures. For Figure 4 it solves the two small eight-element interval systems; the square plots use the saved degree-five solutions. `--recompute` assembles and solves all systems, then runs the same audits and compares with the saved reference. Both modes end with `REPRODUCTION PASSED`. Each creates a new directory in `dissertation/runs/`; `--output NEW_DIRECTORY` selects another new directory and refuses an existing one.
 
 ## Inspect the output
 
@@ -42,8 +42,8 @@ The default command audits the included saved results and rebuilds eight table f
 | `qa/rate_bound_audit.json` | 8 checks of reference sampled-rate intervals |
 | `qa/integral_limits_audit.json` | 15 checks of integral constants and normalized values |
 | `qa/readability_figures.json` | Reference slopes and observed final rates |
-| `tables/` | Eight LaTeX table fragments; cross-references target the dissertation and are not a standalone document |
-| `figures/` | Three figures in PNG and PDF; the profile sampling is illustrative, not the reported maximum-search algorithm |
+| `tables/` | Nine LaTeX table fragments; cross-references target the dissertation and are not a standalone document |
+| `figures/` | Five figures in PNG and PDF; the profile sampling is illustrative, not the reported maximum-search algorithm |
 | `reproduction_summary.json` | Independent reference comparison, table-rate checks and pass/fail status |
 | `logs/` | Logs for each stage |
 
@@ -64,3 +64,5 @@ The square maximum is sampled on a barycentric lattice. The observed power-case 
 - MATH 4890 course notes and assigned Poisson problems informed the study; they are not redistributed.
 
 Development used AI assistance in code, derivations, documentation and verification. Code and numerical reference data use the repository's [MIT license](../LICENSE). Third-party packages retain their own licenses. The dissertation, personal correspondence, recordings, course PDFs, university artwork and local fonts are excluded.
+
+Table 3a is written to `tables/sine_scaling.tex`. Figures 4 and 5 are `figures/interval_solutions.pdf` and `figures/square_solutions.pdf`.

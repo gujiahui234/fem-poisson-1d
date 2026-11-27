@@ -12,7 +12,7 @@ py -3.12 -m venv .venv
 .venv\Scripts\python.exe dissertation\reproduce.py
 ```
 
-此命令复用保存数据，重新计算独立检查并生成8张表、3幅图，不重新求解FEM。完整重新计算用：
+此命令复用保存数据，重新计算独立检查并生成9张表、5幅图；仅为区间解对比图求解两个小型一维系统。完整重新计算用：
 
 ```cmd
 .venv\Scripts\python.exe dissertation\reproduce.py --recompute
@@ -31,3 +31,5 @@ py -3.12 -m venv .venv
 为脱离私人工作目录运行，只调整包装和文件路径，并删除一项需要旧私人结果文件的历史比对。因此完整独立求解有150项检查，发布的原参考记录仍有151项；不是少算了一组FEM实验。全部审计仍运行。
 
 一维是主线，二维是扩展。二维最大误差为采样值，约1.83的观测阶没有被宣称为理论极限；阶数与求积点数也明确区分。论文正文、讲义、录音、邮件、学号、本机路径和登录凭据没有发布。
+
+最新版论文的表 3a 由未舍入的正弦解误差生成，输出为 `tables/sine_scaling.tex`。图 4、图 5 分别输出为 `figures/interval_solutions.pdf` 和 `figures/square_solutions.pdf`。默认模式为图 4 求解两个八单元的一维系统，图 5 使用保存的二维解向量。
